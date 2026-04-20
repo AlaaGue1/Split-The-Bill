@@ -18,6 +18,12 @@ class TripsController < ApplicationController
     @trip.creator = current_user
     if @trip.save
       @trip.participants << current_user
+
+      if params[:trip][:participant_ids].present?
+        participants = User.where(id: params[:trip][:participant_ids])
+        @trip.participants << participants
+      end
+
       redirect_to trip_path(@trip), notice: "Trip created successfully!"
     else
       render :new

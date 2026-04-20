@@ -1,5 +1,4 @@
 class UsersController < ApplicationController
-  class UsersController < ApplicationController
   def new
     @user = User.new
   end
@@ -8,7 +7,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
     if @user.save
       session[:user_id] = @user.id
-      redirect_to trips_path, notice: "Account created successfully!"
+      redirect_to "/trips", notice: "Account created successfully!"
     else
       render :new
     end
@@ -19,5 +18,4 @@ class UsersController < ApplicationController
   def user_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation)
   end
-end
 end
