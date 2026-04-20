@@ -1,14 +1,36 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get "expenses/new"
+  get "expenses/create"
+  get "expenses/destroy"
+  get "trips/index"
+  get "trips/show"
+  get "trips/new"
+  get "trips/create"
+  get "trips/edit"
+  get "trips/update"
+  get "trips/destroy"
+  get "sessions/new"
+  get "sessions/create"
+  get "sessions/destroy"
+  get "users/new"
+  get "users/create"
+  root "trips#index"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  get    "users",          to: "users#index"
+  get    "users/new",      to: "users#new"
+  get    "users/:id",      to: "users#show",    as: "user"
+  post   "users",          to: "users#create"
+  get    "users/:id/edit", to: "users#edit",    as: "edit_user"
+  patch  "users/:id",      to: "users#update"
+  put    "users/:id",      to: "users#update"
+  delete "users/:id",      to: "users#destroy"
 
-  # Render dynamic PWA files from app/views/pwa/*
-  get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+  get    "login",          to: "sessions#new",     as: "login"
+  post   "login",          to: "sessions#create"
+  delete "logout",         to: "sessions#destroy", as: "logout"
+  get    "signup",         to: "users#new",        as: "signup"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  get    "trips/:trip_id/expenses/new",  to: "expenses#new",     as: "new_trip_expense"
+  post   "trips/:trip_id/expenses",      to: "expenses#create",  as: "trip_expenses"
+  delete "trips/:trip_id/expenses/:id",  to: "expenses#destroy", as: "trip_expense"
 end
