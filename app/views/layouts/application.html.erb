@@ -16,6 +16,8 @@
         <% if logged_in? %>
           <span class="text-white me-3">Logged in as <%= current_user.name %></span>
           <%= link_to "Trips", trips_path, class: "btn btn-outline-light btn-sm me-2" %>
+          <%= link_to "Admin", admin_path, class: "btn btn-outline-light btn-sm me-2" %>
+
           <%= link_to "Logout", logout_path, data: { turbo_method: :delete }, class: "btn btn-danger btn-sm" %>
         <% else %>
           <%= link_to "Login", login_path, class: "btn btn-outline-light btn-sm me-2" %>
