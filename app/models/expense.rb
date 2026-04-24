@@ -1,7 +1,7 @@
 class Expense < ApplicationRecord
   belongs_to :trip
   belongs_to :paid_by, class_name: "User"
-  has_many :expense_participants
+  has_many :expense_participants, dependent: :destroy
   has_many :participants, through: :expense_participants, source: :user
 
   validates :description, presence: true

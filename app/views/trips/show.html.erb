@@ -2,9 +2,9 @@
   <h1><%= @trip.name %></h1>
   <div>
     <%= link_to "Edit Trip", edit_trip_path(@trip), class: "btn btn-outline-secondary btn-sm me-2" %>
-    <%= link_to "Delete Trip", trip_path(@trip),
-        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
-        class: "btn btn-outline-danger btn-sm" %>
+    <%= form_with url: trip_path(@trip), method: :delete do |f| %>
+      <%= f.submit "Delete Trip", class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
   </div>
 </div>
 
@@ -37,9 +37,9 @@
             <% end %>
           </div>
           <div class="card-footer">
-            <%= link_to "Delete", trip_expense_path(@trip, expense),
-                data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
-                class: "btn btn-sm btn-outline-danger" %>
+            <%= form_with url: trip_expense_path(@trip, expense), method: :delete do |f| %>
+              <%= f.submit "Delete Expense", class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Are you sure?" } %>
+            <% end %>
           </div>
         </div>
       </div>
