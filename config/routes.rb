@@ -31,4 +31,7 @@ Rails.application.routes.draw do
   get    "trips/:trip_id/expenses/new",  to: "expenses#new",     as: "new_trip_expense"
   post   "trips/:trip_id/expenses",      to: "expenses#create",  as: "trip_expenses"
   delete "trips/:trip_id/expenses/:id",  to: "expenses#destroy", as: "trip_expense"
+
+  # admin
+  get "admin", to: "admin#index", as: "admin"
 end
