@@ -1,17 +1,27 @@
-<h1>My Trips</h1>
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+  <h1>My Trips</h1>
+  <%= link_to "New Trip", new_trip_path %>
+  </div>
 
-<%= link_to "New Trip", new_trip_path %>
-
-<% if @trips.any? %>
-  <% @trips.each do |trip| %>
-    <div>
-      <h2><%= link_to trip.name, trip_path(trip) %></h2>
-      <p>Dates: <%= trip.start_date %> to <%= trip.end_date %></p>
-      <p>Participants: <%= trip.participants.map(&:name).join(", ") %></p>
-      <%= link_to "Edit", edit_trip_path(trip) %> |
-      <%= link_to "Delete", trip_path(trip), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+  <% if @trips.any? %>
+    <% @trips.each do |trip| %>
+      <div class="trip-card">
+        <h2><%= link_to trip.name, trip_path(trip) %></h2>
+        <div class="trip-details">
+        <p>Dates: <%= trip.start_date %> to <%= trip.end_date %></p>
+        <p>Participants: <%= trip.participants.map(&:name).join(", ") %></p>
+        </div>
+        <div class="trip-actions"?>
+        <%= link_to "Edit", edit_trip_path(trip) %> |
+        <%= link_to "Delete", trip_path(trip), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="trip-card" style="text-align: center; padding: 40px;">  
+    <p style="font-size: 1.2rem; color: #666; margin-bottom: 15px;">You have no trips yet.</p>
+    <%= link_to "Create one!", new_trip_path, class: "btn-submit btn-sm", style: "display: inline-block; width: auto;" %>
     </div>
   <% end %>
-<% else %>
-  <p>You have no trips yet. <%= link_to "Create one!", new_trip_path %></p>
-<% end %>
+</div>
