@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <a class="navbar-brand" href="/">Split the Bill</a>
+  <div class="ms-auto">
+    <% if logged_in? %>
+      <span class="text-white me-3">Logged in as <%= current_user.name %></span>
+      <%= link_to "Trips", trips_path, class: "btn btn-outline-light btn-sm me-2" %>
+      <%= link_to "Admin", admin_path, class: "btn btn-outline-light btn-sm me-2" %>
+      <%= link_to "Logout", logout_path, data: { turbo_method: :delete }, class: "btn btn-danger btn-sm" %>
+    <% else %>
+      <%= link_to "Login", login_path, class: "btn btn-outline-light btn-sm me-2" %>
+      <%= link_to "Sign Up", signup_path, class: "btn btn-light btn-sm" %>
+    <% end %>
+  </div>
+</nav>

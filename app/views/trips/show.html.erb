@@ -1,0 +1,107 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+    <div>
+      <h1><%= @trip.name %></h1>
+      <p class="subtitle"><%= @trip.start_date %> to <%= @trip.end_date %></p>
+    </div>
+    <div class="header-actions">
+      <%= link_to "Edit Trip", edit_trip_path(@trip), class: "btn-submit btn-sm" %>
+      <%= link_to "Delete Trip", trip_path(@trip), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn-submit btn-sm btn--danger", style: "margin-top: 0;" %>
+    </div>
+  </div>
+
+  <div class="trip-card mb-4">
+    <p>Dates: <%= @trip.start_date %> to <%= @trip.end_date %></p>
+    <p>Creator: <%= @trip.creator.name %></p>
+    <p>Participants: <%= @trip.participants.map(&:name).join(", ") %></p>
+  </div>
+
+  <div class="section-header-row">
+    <h2 class="section-title">Expenses</h2>
+    <%= link_to "Add Expense", new_trip_expense_path(@trip), class: "btn-submit btn-sm" %>
+  </div>
+
+  <% if @trip.expenses.any? %>
+    <div class="expenses-list">
+      <% @trip.expenses.each do |expense| %>
+        <div class="expense-card">
+          <div class="expense-details">
+            <h3 class="expense-title"><strong><%= expense.description %></strong></h3>
+            <p class="expense-meta">
+              <%= expense.date %> • Paid by <strong><%= expense.paid_by.name %></strong>
+            </p>
+            <p class="expense-shared">Shared by: <%= expense.participants.map(&:name).join(", ") %></p>
+            <% if expense.category.present? %>
+              <p>Category: <%= expense.category %></p>
+            <% end %>
+          </div>
+
+          <div class="expense-actions">
+            <span class="expense-amount">$<%= expense.amount %></span>
+            <%= link_to "Delete", trip_expense_path(@trip, expense), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "action-link action-link--danger text-sm mt-2" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="trip-card text-center mb-4">
+      <p class="text-muted">No expenses yet.</p>
+    </div>
+  <% end %>
+
+  <h2 class="section-title">Summary</h2>
+  <div class="trip-card summary-grid mb-4">
+    <% @trip.participants.each do |participant| %>
+      <% total_paid = @trip.expenses.select { |e| e.paid_by == participant }.sum(&:amount) %>
+      <% total_owed = @trip.expenses.sum { |e| e.participants.include?(participant) ? e.amount / e.participants.count : 0 } %>
+      <% net = total_paid - total_owed %>
+
+      <div class="summary-item">
+        <h4 class="summary-name"><%= participant.name %></h4>
+        <div class="summary-stats">
+          <span>Paid: $<%= total_paid.round(2) %></span>
+          <span>Owes: $<%= total_owed.round(2) %></span>
+          <strong class="summary-net <%= net >= 0 ? 'text-success' : 'text-danger' %>">
+            Net: $<%= net.round(2) %>
+          </strong>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 class="section-title">How to Settle Up</h2>
+  <div class="trip-card settle-list mb-4">
+    <% balances = @trip.participants.map do |participant|
+      total_paid = @trip.expenses.select { |e| e.paid_by == participant }.sum(&:amount)
+      total_owed = @trip.expenses.sum { |e| e.participants.include?(participant) ? e.amount / e.participants.count : 0 }
+      { user: participant, balance: (total_paid - total_owed).round(2) }
+    end %>
+    <% creditors = balances.select { |b| b[:balance] > 0 }.sort_by { |b| -b[:balance] }
+      debtors   = balances.select { |b| b[:balance] < 0 }.sort_by { |b| b[:balance] } %>
+
+    <% if creditors.empty? && debtors.empty? %>
+      <p class="settled-message">Everyone is settled up!</p>
+    <% else %>
+      <% debtors.each do |debtor|
+          amount_left = debtor[:balance].abs
+          creditors.each do |creditor|
+            next if amount_left == 0 || creditor[:balance] == 0
+            payment = [amount_left, creditor[:balance]].min %>
+
+            <div class="settle-item">
+              <span class="debtor"><%= debtor[:user].name %></span>
+              <span class="pays-arrow">pays</span>
+              <span class="creditor"><%= creditor[:user].name %></span>
+              <span class="settle-amount">$<%= payment.round(2) %></span>
+            </div>
+      <%   amount_left -= payment
+          creditor[:balance] -= payment
+          end
+        end %>
+    <% end %>
+  </div>
+
+  <div class="text-center mt-4">
+    <%= link_to "Back to Trips", trips_path, class: "action-link" %>
+  </div>
+</div>
