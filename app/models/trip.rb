@@ -2,8 +2,8 @@ class Trip < ApplicationRecord
   belongs_to :creator, class_name: "User"
   has_many :trip_participants, dependent: :destroy
   has_many :participants, through: :trip_participants, source: :user
-  has_many :expenses
-
+  has_many :expenses, dependent: :destroy
+  
   validates :name, presence: true
   validates :start_date, presence: true
   validates :end_date, presence: true

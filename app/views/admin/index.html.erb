@@ -57,7 +57,7 @@
           <td><%= user.trips.count %></td>
           <td>
             <% if user != current_user %>
-              <%= link_to "Delete", user_path(user), data: { turbo_method: :delete, turbo_confirm: "Delete #{user.name}? This will remove all their data." }, class: "btn btn-danger btn-sm" %>
+              <%= button_to "Delete", "/users/#{user.id}", method: :delete, data: { turbo_confirm: "Delete #{user.name}? This will remove all their data." }, class: "btn btn-danger btn-sm" %>
             <% end %>
           </td>
         </tr>
@@ -98,7 +98,7 @@
           <td>
             <%= link_to "View", trip_path(trip), class: "btn btn-primary btn-sm" %>
             <%= link_to "Edit", edit_trip_path(trip), class: "btn btn-warning btn-sm" %>
-            <%= link_to "Delete", trip_path(trip), data: { turbo_method: :delete, turbo_confirm: "Delete #{trip.name}?" }, class: "btn btn-danger btn-sm" %>
+            <%= button_to "Delete", trip_path(trip), method: :delete, data: { turbo_confirm: "Delete #{trip.name}?" }, class: "btn btn-danger btn-sm" %>
           </td>
         </tr>
       <% end %>
@@ -142,7 +142,7 @@
             <% end %>
           </td>
           <td>
-            <%= link_to "Delete", trip_expense_path(expense.trip, expense), data: { turbo_method: :delete, turbo_confirm: "Delete this expense?" }, class: "btn btn-danger btn-sm" %>
+            <%= button_to "Delete", trip_expense_path(expense.trip, expense), method: :delete, data: { turbo_confirm: "Delete this expense?" }, class: "btn btn-danger btn-sm" %>
           </td>
         </tr>
       <% end %>
