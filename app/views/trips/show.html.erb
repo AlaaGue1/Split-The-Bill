@@ -69,14 +69,13 @@
     <% end %>
   </div>
 
-  <h2 class="section-title">How to Settle Up</h2>
+  <h2 class="section-title" class="mb-3">How to Settle Up</h2>
   <div class="trip-card settle-list mb-4">
     <% balances = @trip.participants.map do |participant|
       total_paid = @trip.expenses.select { |e| e.paid_by == participant }.sum(&:amount)
       total_owed = @trip.expenses.sum { |e| e.participants.include?(participant) ? e.amount / e.participants.count : 0 }
       { user: participant, balance: (total_paid - total_owed).round(2) }
     end %>
-
     <% creditors = balances.select { |b| b[:balance] > 0 }.sort_by { |b| -b[:balance] }
       debtors   = balances.select { |b| b[:balance] < 0 }.sort_by { |b| b[:balance] } %>
 
@@ -103,6 +102,6 @@
   </div>
 
   <div class="text-center mt-4">
-    <%= link_to "Back to Trips", trips_path, class: "action-link" %>
+    <%= link_to "Back to Trips", trips_path, class: "action-link", class: "btn btn-outline-secondary" %>
   </div>
 </div>
