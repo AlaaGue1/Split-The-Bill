@@ -1,35 +1,41 @@
-<h1>Sign Up</h1>
+<div class="login-wrapper">
+  <div class="login-card">
+  <h1 class="login-title">Sign Up</h1>
 
-<%= form_with model: @user, url: users_path do |f| %>
-  <% if @user.errors.any? %>
-    <ul>
-      <% @user.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
+  <%= form_with model: @user, url: users_path do |f| %>
+    <% if @user.errors.any? %>
+      <div class="error-alert">
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :name, class: "form-label" %>
+      <%= f.text_field :name, required: true, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, required: true, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password, class: "form-label" %>
+      <%= f.password_field :password, required: true, class: "form-input" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password_confirmation, class: "form-label" %>
+      <%= f.password_field :password_confirmation, required: true, class: "form-input" %>
+    </div>
+
+    <%= f.submit "Sign Up", class: "btn-submit" %>
   <% end %>
 
-  <div>
-    <%= f.label :name %>
-    <%= f.text_field :name, required: true %>
+  <p class="login-footer">Already have an account? <%= link_to "Login", login_path %></p>
   </div>
-
-  <div>
-    <%= f.label :email %>
-    <%= f.email_field :email, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :password %>
-    <%= f.password_field :password, required: true %>
-  </div>
-
-  <div>
-    <%= f.label :password_confirmation %>
-    <%= f.password_field :password_confirmation, required: true %>
-  </div>
-
-  <%= f.submit "Sign Up" %>
-<% end %>
-
-<p>Already have an account? <%= link_to "Login", login_path %></p>
+</div>
